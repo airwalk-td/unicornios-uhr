@@ -75,7 +75,7 @@ h1 { color: var(--h1); font-size: 1.2em; font-weight: normal; transition: color 
   padding: 16px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.15);
   z-index: 99;
-  max-width: 280px;
+  max-width: 340px;
   display: none;
 }
 #settings-panel.open { display: block; }
@@ -87,20 +87,26 @@ h1 { color: var(--h1); font-size: 1.2em; font-weight: normal; transition: color 
 }
 .theme-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 6px;
 }
 .theme-option {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: 8px;
+  padding: 8px 10px;
   border: 2px solid transparent;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.55em;
+  font-size: 0.6em;
   transition: border-color 0.2s, background 0.2s;
   background: var(--bg);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.theme-option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .theme-option:hover { border-color: var(--aufgabe-hover); }
 .theme-option.active { border-color: var(--aufgabe); }
