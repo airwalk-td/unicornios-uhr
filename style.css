@@ -1,7 +1,19 @@
+:root {
+  --bg: #eaf3f8;
+  --text: #3d5a6c;
+  --card-bg: #ffffff;
+  --card-border: #cfe3ef;
+  --label: #a9c6d8;
+  --aufgabe: #3d5a6c;
+  --aufgabe-hover: #5b8fb5;
+  --antwort: #6aa8d8;
+  --h1: #7fa8c9;
+}
+
 body {
   font-family: "Press Start 2P", monospace;
-  background: #eaf3f8;
-  color: #3d5a6c;
+  background: var(--bg);
+  color: var(--text);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,25 +22,92 @@ body {
   margin: 0;
   padding: 20px;
   box-sizing: border-box;
+  transition: background 0.3s, color 0.3s;
 }
-h1 { color: #7fa8c9; font-size: 1.2em; font-weight: normal; }
+h1 { color: var(--h1); font-size: 1.2em; font-weight: normal; transition: color 0.3s; }
 .zeile {
-  background: #ffffff;
-  border: 3px solid #cfe3ef;
+  background: var(--card-bg);
+  border: 3px solid var(--card-border);
   border-radius: 10px;
   padding: 20px 36px;
   margin: 14px;
   text-align: center;
   min-width: 320px;
+  transition: background 0.3s, border-color 0.3s;
 }
-.label { font-size: 0.65em; color: #a9c6d8; letter-spacing: 3px; }
+.label { font-size: 0.65em; color: var(--label); letter-spacing: 3px; transition: color 0.3s; }
 .aufgabe {
   font-size: 1.5em;
   margin: 14px 0;
   cursor: pointer;
   user-select: none;
-  color: #3d5a6c;
+  color: var(--aufgabe);
+  transition: color 0.3s;
 }
-.aufgabe:hover { color: #5b8fb5; }
-.antwort { font-size: 0.95em; color: #6aa8d8; visibility: hidden; }
+.aufgabe:hover { color: var(--aufgabe-hover); }
+.antwort { font-size: 0.95em; color: var(--antwort); visibility: hidden; transition: color 0.3s; }
 .antwort.sichtbar { visibility: visible; }
+
+/* Settings button */
+#settings-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 100;
+  padding: 8px;
+}
+#settings-toggle:hover { opacity: 1; transform: rotate(30deg); }
+
+/* Settings panel */
+#settings-panel {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  z-index: 99;
+  max-width: 280px;
+  display: none;
+}
+#settings-panel.open { display: block; }
+#settings-panel h3 {
+  margin: 0 0 12px;
+  font-size: 0.7em;
+  color: var(--label);
+  letter-spacing: 2px;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.55em;
+  transition: border-color 0.2s, background 0.2s;
+  background: var(--bg);
+}
+.theme-option:hover { border-color: var(--aufgabe-hover); }
+.theme-option.active { border-color: var(--aufgabe); }
+.theme-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}

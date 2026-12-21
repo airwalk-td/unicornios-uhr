@@ -9,8 +9,8 @@ Die **Unicornios Uhr** ist ein kleines HTML-Programm, das die aktuelle Uhrzeit a
 | Datei | Zweck |
 |-------|-------|
 | `index.html` | HTML-Struktur der Seite |
-| `style.css` | Design, Farben, Layout |
-| `script.js` | Logik zur Generierung der Rechenaufgaben |
+| `style.css` | Design, Farben, Layout (mit CSS-Variablen für Themes) |
+| `script.js` | Logik zur Generierung der Rechenaufgaben + Theme-System |
 | `anleitung.md` | Diese Anleitung |
 
 ## Wie benutzt man es?
@@ -22,6 +22,25 @@ Die **Unicornios Uhr** ist ein kleines HTML-Programm, das die aktuelle Uhrzeit a
 3. **Lösung anzeigen:** Klicke auf eine der Aufgaben (STUNDEN oder MINUTEN), um die Lösung für 5 Sekunden einzublenden. Nochmal klicken blendet sie vorzeitig aus.
 4. **Automatische Aktualisierung:** Die Aufgaben aktualisieren sich automatisch jede Minute.
 
+## Farbschema ändern
+
+Klicke auf das **⚙️-Icon** oben rechts, um das Settings-Panel zu öffnen. Dort kannst du aus **10 harmonischen Farbthemen** auswählen:
+
+| Theme | Beschreibung |
+|-------|-------------|
+| Himmel | Helles Blau (Standard) |
+| Sonnenuntergang | Warmes Orange/Rot |
+| Mitternacht | Dunkles Blau (Dark Mode) |
+| Wald | Grüntöne |
+| Rosé | Pink/Rosa |
+| Lavendel | Lila/Violett |
+| Ozean | Türkis/Cyan |
+| Sand | Beige/Braun |
+| Graphit | Grau/Neutral |
+| Kirschtorte | Rot/Pink |
+
+Deine Auswahl wird im Browser gespeichert (localStorage).
+
 ## Beispiel
 
 Wenn es 14:35 Uhr ist, könnte die Seite Folgendes anzeigen:
@@ -32,5 +51,5 @@ Wenn es 14:35 Uhr ist, könnte die Seite Folgendes anzeigen:
 
 - **Technologie:** Reines HTML, CSS und JavaScript (keine Abhängigkeiten)
 - **Schriftart:** "Press Start 2P" (pixelig, von Google Fonts)
-- **Farbschema:** Helles Blau (Unicorn-Theme)
+- **Theming:** CSS-Variablen + localStorage
 - **GitHub Pages:** Direkt unter `https://airwalk-td.github.io/unicornios-uhr/` erreichbar

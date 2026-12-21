@@ -1,3 +1,82 @@
+const THEMES = [
+  { name: 'Himmel',   bg: '#eaf3f8', text: '#3d5a6c', cardBg: '#ffffff', cardBorder: '#cfe3ef', label: '#a9c6d8', aufgabe: '#3d5a6c', aufgabeHover: '#5b8fb5', antwort: '#6aa8d8', h1: '#7fa8c9' },
+  { name: 'Sonnenuntergang', bg: '#fff4e6', text: '#8b4513', cardBg: '#fffaf0', cardBorder: '#ffd8a8', label: '#daa520', aufgabe: '#8b4513', aufgabeHover: '#cd853f', antwort: '#ff8c00', h1: '#ff6347' },
+  { name: 'Mitternacht', bg: '#1a1a2e', text: '#e0e0e0', cardBg: '#16213e', cardBorder: '#0f3460', label: '#533483', aufgabe: '#e0e0e0', aufgabeHover: '#a8a8a8', antwort: '#6c5ce7', h1: '#a29bfe' },
+  { name: 'Wald',     bg: '#e8f5e9', text: '#1b5e20', cardBg: '#ffffff', cardBorder: '#c8e6c9', label: '#81c784', aufgabe: '#1b5e20', aufgabeHover: '#2e7d32', antwort: '#43a047', h1: '#66bb6a' },
+  { name: 'Rosé',     bg: '#fce4ec', text: '#880e4f', cardBg: '#ffffff', cardBorder: '#f8bbd0', label: '#f48fb1', aufgabe: '#880e4f', aufgabeHover: '#ad1457', antwort: '#ec407a', h1: '#f06292' },
+  { name: 'Lavendel', bg: '#f3e5f5', text: '#4a148c', cardBg: '#ffffff', cardBorder: '#e1bee7', label: '#ce93d8', aufgabe: '#4a148c', aufgabeHover: '#7b1fa2', antwort: '#ab47bc', h1: '#ba68c8' },
+  { name: 'Ozean',    bg: '#e0f7fa', text: '#006064', cardBg: '#ffffff', cardBorder: '#b2ebf2', label: '#4dd0e1', aufgabe: '#006064', aufgabeHover: '#00838f', antwort: '#00acc1', h1: '#26c6da' },
+  { name: 'Sand',     bg: '#fff8e1', text: '#5d4037', cardBg: '#ffffff', cardBorder: '#ffecb3', label: '#ffb74d', aufgabe: '#5d4037', aufgabeHover: '#795548', antwort: '#ffa726', h1: '#ffb74d' },
+  { name: 'Graphit',  bg: '#f5f5f5', text: '#212121', cardBg: '#ffffff', cardBorder: '#e0e0e0', label: '#9e9e9e', aufgabe: '#212121', aufgabeHover: '#424242', antwort: '#757575', h1: '#616161' },
+  { name: 'Kirschtorte', bg: '#ffebee', text: '#b71c1c', cardBg: '#ffffff', cardBorder: '#ffcdd2', label: '#ef9a9a', aufgabe: '#b71c1c', aufgabeHover: '#d32f2f', antwort: '#e53935', h1: '#ef5350' },
+];
+
+const THEME_STORAGE_KEY = 'unicornios-theme';
+
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved !== null) return parseInt(saved, 10);
+  } catch (e) { /* ignorieren */ }
+  return 0;
+}
+
+function saveTheme(index) {
+  try { localStorage.setItem(THEME_STORAGE_KEY, index); } catch (e) { /* ignorieren */ }
+}
+
+function applyTheme(index) {
+  const theme = THEMES[index];
+  const root = document.documentElement;
+  root.style.setProperty('--bg', theme.bg);
+  root.style.setProperty('--text', theme.text);
+  root.style.setProperty('--card-bg', theme.cardBg);
+  root.style.setProperty('--card-border', theme.cardBorder);
+  root.style.setProperty('--label', theme.label);
+  root.style.setProperty('--aufgabe', theme.aufgabe);
+  root.style.setProperty('--aufgabe-hover', theme.aufgabeHover);
+  root.style.setProperty('--antwort', theme.antwort);
+  root.style.setProperty('--h1', theme.h1);
+}
+
+function buildThemeGrid() {
+  const grid = document.getElementById('theme-grid');
+  grid.innerHTML = '';
+  THEMES.forEach((theme, i) => {
+    const option = document.createElement('div');
+    option.className = 'theme-option' + (i === currentTheme ? ' active' : '');
+    option.innerHTML = `
+      <div class="theme-swatch" style="background:${theme.bg};border-color:${theme.cardBorder}"></div>
+      <span>${theme.name}</span>
+    `;
+    option.addEventListener('click', () => {
+      currentTheme = i;
+      applyTheme(i);
+      saveTheme(i);
+      buildThemeGrid();
+    });
+    grid.appendChild(option);
+  });
+}
+
+let currentTheme = loadTheme();
+applyTheme(currentTheme);
+
+const settingsToggle = document.getElementById('settings-toggle');
+const settingsPanel = document.getElementById('settings-panel');
+
+settingsToggle.addEventListener('click', () => {
+  settingsPanel.classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!settingsPanel.contains(e.target) && e.target !== settingsToggle) {
+    settingsPanel.classList.remove('open');
+  }
+});
+
+buildThemeGrid();
+
 function aufgabeFuer(zahl) {
   const optionen = [];
   if (zahl === 0) {
