@@ -1,0 +1,34 @@
+body {
+  font-family: "Press Start 2P", monospace;
+  background: #eaf3f8;
+  color: #3d5a6c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+h1 { color: #7fa8c9; font-size: 1.2em; font-weight: normal; }
+.zeile {
+  background: #ffffff;
+  border: 3px solid #cfe3ef;
+  border-radius: 10px;
+  padding: 20px 36px;
+  margin: 14px;
+  text-align: center;
+  min-width: 320px;
+}
+.label { font-size: 0.65em; color: #a9c6d8; letter-spacing: 3px; }
+.aufgabe {
+  font-size: 1.5em;
+  margin: 14px 0;
+  cursor: pointer;
+  user-select: none;
+  color: #3d5a6c;
+}
+.aufgabe:hover { color: #5b8fb5; }
+.antwort { font-size: 0.95em; color: #6aa8d8; visibility: hidden; }
+.antwort.sichtbar { visibility: visible; }
