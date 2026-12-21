@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unicornios Uhr</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: "Press Start 2P", monospace;
+    background: #eaf3f8;
+    color: #3d5a6c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  h1 { color: #7fa8c9; font-size: 1.2em; font-weight: normal; }
+  .zeile {
+    background: #ffffff;
+    border: 3px solid #cfe3ef;
+    border-radius: 10px;
+    padding: 20px 36px;
+    margin: 14px;
+    text-align: center;
+    min-width: 320px;
+  }
+  .label { font-size: 0.65em; color: #a9c6d8; letter-spacing: 3px; }
+  .aufgabe {
+    font-size: 1.5em;
+    margin: 14px 0;
+    cursor: pointer;
+    user-select: none;
+    color: #3d5a6c;
+  }
+  .aufgabe:hover { color: #5b8fb5; }
+  .antwort { font-size: 0.95em; color: #6aa8d8; visibility: hidden; }
+  .antwort.sichtbar { visibility: visible; }
+</style>
+</head>
+<body>
+  <h1>UNICORNIOS UHR</h1>
+
+  <div class="zeile">
+    <div class="label">STUNDEN</div>
+    <div class="aufgabe" id="aufgabe-stunden"></div>
+    <div class="antwort" id="antwort-stunden"></div>
+  </div>
+
+  <div class="zeile">
+    <div class="label">MINUTEN</div>
+    <div class="aufgabe" id="aufgabe-minuten"></div>
+    <div class="antwort" id="antwort-minuten"></div>
+  </div>
+
+<script>
+  function aufgabeFuer(zahl) {
+    const optionen = [];
+    if (zahl === 0) {
+      optionen.push({ text: "0 + 0", loesung: 0 });
+      optionen.push({ text: "0 × 7", loesung: 0 });
+    } else if (zahl <= 20) {
+      if (zahl > 1) {
+        const a = 1 + Math.floor(Math.random() * (zahl - 1));
+        optionen.push({ text: a + " + " + (zahl - a), loesung: zahl });
+      }
+      const b = zahl + 1 + Math.floor(Math.random() * (20 - zahl));
+      optionen.push({ text: b + " − " + (b - zahl), loesung: zahl });
+      for (let f = 2; f <= 9; f++) {
+        if (zahl % f === 0 && zahl / f <= 10) {
+          optionen.push({ text: f + " × " + (zahl / f), loesung: zahl });
+          if (zahl * f <= 100) optionen.push({ text: zahl * f + " ÷ " + f, loesung: zahl });
+        }
+      }
+    } else {
+      const zehner = Math.floor(zahl / 10) * 10;
+      const einer = zahl - zehner;
+      optionen.push({ text: zehner + " + " + einer, loesung: zahl });
+      const ueber = zehner + 10;
+      optionen.push({ text: ueber + " − " + (ueber - zahl), loesung: zahl });
+      for (let f = 2; f <= 9; f++) {
+        if (zahl % f === 0 && zahl / f <= 12) {
+          optionen.push({ text: f + " × " + (zahl / f), loesung: zahl });
+          if (zahl * f <= 100) optionen.push({ text: zahl * f + " ÷ " + f, loesung: zahl });
+        }
+      }
+    }
+    return optionen[Math.floor(Math.random() * optionen.length)];
+  }
+
+  let letzteMinute = -1;
+
+  const timeouts = { stunden: null, minuten: null };
+
+  function aktualisiereAnzeige() {
+    const jetzt = new Date();
+    const aS = aufgabeFuer(jetzt.getHours());
+    const aM = aufgabeFuer(jetzt.getMinutes());
+    document.getElementById("aufgabe-stunden").textContent = aS.text;
+    document.getElementById("antwort-stunden").textContent = "= " + aS.loesung;
+    document.getElementById("aufgabe-minuten").textContent = aM.text;
+    document.getElementById("antwort-minuten").textContent = "= " + aM.loesung;
+    document.getElementById("antwort-stunden").classList.remove("sichtbar");
+    document.getElementById("antwort-minuten").classList.remove("sichtbar");
+    clearTimeout(timeouts.stunden);
+    clearTimeout(timeouts.minuten);
+  }
+
+  function loesungAnzeigen(id) {
+    const antwort = document.getElementById("antwort-" + id);
+    antwort.classList.add("sichtbar");
+    clearTimeout(timeouts[id]);
+    timeouts[id] = setTimeout(() => antwort.classList.remove("sichtbar"), 5000);
+  }
+
+  function tick() {
+    const jetzt = new Date();
+    const minute = jetzt.getHours() * 60 + jetzt.getMinutes();
+    if (minute !== letzteMinute) {
+      letzteMinute = minute;
+      aktualisiereAnzeige();
+    }
+  }
+
+  document.getElementById("aufgabe-stunden").addEventListener("click", () => {
+    const antwort = document.getElementById("antwort-stunden");
+    if (antwort.classList.contains("sichtbar")) {
+      antwort.classList.remove("sichtbar");
+      clearTimeout(timeouts.stunden);
+    } else {
+      loesungAnzeigen("stunden");
+    }
+  });
+  document.getElementById("aufgabe-minuten").addEventListener("click", () => {
+    const antwort = document.getElementById("antwort-minuten");
+    if (antwort.classList.contains("sichtbar")) {
+      antwort.classList.remove("sichtbar");
+      clearTimeout(timeouts.minuten);
+    } else {
+      loesungAnzeigen("minuten");
+    }
+  });
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
