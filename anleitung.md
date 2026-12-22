@@ -22,6 +22,15 @@ Die **Unicornios Uhr** ist ein kleines HTML-Programm, das die aktuelle Uhrzeit a
 3. **Lösung anzeigen:** Klicke auf eine der Aufgaben (STUNDEN oder MINUTEN), um die Lösung für 5 Sekunden einzublenden. Nochmal klicken blendet sie vorzeitig aus.
 4. **Automatische Aktualisierung:** Die Aufgaben aktualisieren sich automatisch jede Minute.
 
+## Schwierigkeitsgrad ändern
+
+Im Settings-Panel kannst du zwischen **Leicht** und **Schwierig** wechseln:
+
+- **Leicht:** zwei Zahlen mit einer Rechenoperation, wie bisher.
+- **Schwierig:** drei ganze Zahlen mit zwei verschiedenen Rechenoperationen, zum Beispiel `4 + 3 × 2 = 10` oder `18 − 6 ÷ 2 = 15`.
+
+Es gilt **Punkt vor Strich**. Das Endergebnis ist weiterhin die aktuelle Stunde beziehungsweise Minute. Die Auswahl wird im Browser gespeichert.
+
 ## Farbschema ändern
 
 Klicke auf das **⚙️-Icon** oben rechts, um das Settings-Panel zu öffnen. Dort kannst du aus **10 harmonischen Farbthemen** auswählen:
