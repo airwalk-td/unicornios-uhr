@@ -12,6 +12,7 @@ const THEMES = [
 ];
 
 const THEME_STORAGE_KEY = 'unicornios-theme';
+const DIFFICULTY_STORAGE_KEY = 'unicornios-difficulty';
 
 function loadTheme() {
   try {
@@ -23,6 +24,18 @@ function loadTheme() {
 
 function saveTheme(index) {
   try { localStorage.setItem(THEME_STORAGE_KEY, index); } catch (e) { /* ignorieren */ }
+}
+
+function loadDifficulty() {
+  try {
+    const saved = localStorage.getItem(DIFFICULTY_STORAGE_KEY);
+    if (saved === 'leicht' || saved === 'schwer') return saved;
+  } catch (e) {}
+  return 'leicht';
+}
+
+function saveDifficulty(value) {
+  try { localStorage.setItem(DIFFICULTY_STORAGE_KEY, value); } catch (e) {}
 }
 
 function applyTheme(index) {
@@ -60,10 +73,31 @@ function buildThemeGrid() {
 }
 
 let currentTheme = loadTheme();
+let difficulty = loadDifficulty();
 applyTheme(currentTheme);
 
 const settingsToggle = document.getElementById('settings-toggle');
 const settingsPanel = document.getElementById('settings-panel');
+const difficultyInputs = document.querySelectorAll('input[name="difficulty"]');
+
+function syncDifficultyUI() {
+  difficultyInputs.forEach(input => {
+    input.checked = input.value === difficulty;
+    input.closest('.difficulty-option').classList.toggle('active', input.checked);
+  });
+}
+
+difficultyInputs.forEach(input => {
+  input.addEventListener('change', () => {
+    if (!input.checked) return;
+    difficulty = input.value;
+    saveDifficulty(difficulty);
+    syncDifficultyUI();
+    aktualisiereAnzeige();
+  });
+});
+
+syncDifficultyUI();
 
 settingsToggle.addEventListener('click', () => {
   settingsPanel.classList.toggle('open');
@@ -77,7 +111,58 @@ document.addEventListener('click', (e) => {
 
 buildThemeGrid();
 
+const RECHENOPERATOREN = ['+', '−', '×', '÷'];
+let schwereKandidaten = null;
+
+function operationWert(a, operator, b) {
+  let ergebnis;
+  if (operator === '+') ergebnis = a + b;
+  else if (operator === '−') ergebnis = a - b;
+  else if (operator === '×') ergebnis = a * b;
+  else {
+    if (b === 0 || a % b !== 0) return null;
+    ergebnis = a / b;
+  }
+  return ergebnis >= 0 && Number.isInteger(ergebnis) ? ergebnis : null;
+}
+
+function doppelteOperationWert(a, op1, b, op2, c) {
+  if ((op1 === '+' || op1 === '−') && (op2 === '×' || op2 === '÷')) {
+    const rechts = operationWert(b, op2, c);
+    return rechts === null ? null : operationWert(a, op1, rechts);
+  }
+  const links = operationWert(a, op1, b);
+  return links === null ? null : operationWert(links, op2, c);
+}
+
+function schwereAufgabeFuer(zahl) {
+  if (!schwereKandidaten) {
+    schwereKandidaten = Array.from({ length: 60 }, () => []);
+    for (let a = 2; a <= 12; a++) {
+      for (let b = 2; b <= 12; b++) {
+        for (let c = 2; c <= 12; c++) {
+          for (const op1 of RECHENOPERATOREN) {
+            for (const op2 of RECHENOPERATOREN) {
+              if (op1 === op2) continue;
+              const loesung = doppelteOperationWert(a, op1, b, op2, c);
+              if (loesung !== null && loesung >= 0 && loesung <= 59) {
+                schwereKandidaten[loesung].push({
+                  text: `${a} ${op1} ${b} ${op2} ${c}`,
+                  loesung,
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  const optionen = schwereKandidaten[zahl];
+  return optionen[Math.floor(Math.random() * optionen.length)];
+}
+
 function aufgabeFuer(zahl) {
+  if (difficulty === 'schwer') return schwereAufgabeFuer(zahl);
   const optionen = [];
   if (zahl === 0) {
     optionen.push({ text: "0 + 0", loesung: 0 });

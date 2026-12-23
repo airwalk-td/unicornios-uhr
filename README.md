@@ -6,7 +6,7 @@ Eine HTML-Seite, die die aktuelle Uhrzeit als Mathematikaufgaben anzeigt.
 
 - `index.html` – HTML-Struktur
 - `style.css` – Design und Styles
-- `script.js` – Logik zur generating der Rechenaufgaben
+- `script.js` – Logik zur Generierung der Rechenaufgaben und Schwierigkeitsauswahl
 - `anleitung.md` – Detaillierte Anleitung
 
 ## Verwendung
